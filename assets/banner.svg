@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="academic-aigc-reducer banner">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1120"/>
+      <stop offset="55%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <radialGradient id="glow-left" cx="18%" cy="28%" r="45%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-right" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#C084FC"/>
+    </linearGradient>
+    <pattern id="grid-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#94A3B8" fill-opacity="0.18"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="320" rx="18" fill="url(#bg-grad)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid-dots)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glow-left)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#glow-right)"/>
+  <rect x="1" y="1" width="1198" height="318" rx="17" fill="none" stroke="#334155" stroke-width="1.5" stroke-opacity="0.7"/>
+
+  <!-- Top accent bar -->
+  <rect x="72" y="48" width="64" height="4" rx="2" fill="url(#accent-line)"/>
+
+  <!-- Decorative right-side geometric nodes -->
+  <g opacity="0.28" stroke="#64748B" stroke-width="1.2" fill="none">
+    <circle cx="1030" cy="110" r="56"/>
+    <circle cx="1030" cy="110" r="88" stroke-dasharray="4 6"/>
+    <line x1="942" y1="110" x2="1118" y2="110"/>
+    <line x1="1030" y1="22" x2="1030" y2="198"/>
+  </g>
+  <circle cx="1030" cy="110" r="6" fill="#38BDF8" opacity="0.85"/>
+  <circle cx="1086" cy="110" r="4" fill="#818CF8" opacity="0.85"/>
+  <circle cx="1030" cy="54" r="4" fill="#C084FC" opacity="0.85"/>
+
+  <!-- Main Title -->
+  <text x="72" y="106" fill="#F8FAFC" font-size="44" font-weight="700" letter-spacing="-0.5"
+        font-family="Segoe UI, -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
+    academic-aigc-reducer
+  </text>
+
+  <!-- Subtitle -->
+  <text x="72" y="152" fill="#CBD5E1" font-size="22" font-weight="500"
+        font-family="Segoe UI, -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
+    中文学术论文结构重构与降 AIGC 率 Antigravity Skill
+  </text>
+
+  <!-- Tagline -->
+  <text x="72" y="188" fill="#94A3B8" font-size="15" font-weight="400"
+        font-family="Segoe UI, -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif">
+    Not synonym swapping — structural prose refinement with strict academic rigor.
+  </text>
+
+  <!-- 4 Metric Pills -->
+  <g font-family="Segoe UI, -apple-system, BlinkMacSystemFont, PingFang SC, Microsoft YaHei, sans-serif" font-size="14" font-weight="600">
+    <rect x="72" y="226" width="148" height="36" rx="18" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="94" cy="244" r="4" fill="#38BDF8"/>
+    <text x="108" y="249" fill="#E2E8F0">17 条重构规则</text>
+
+    <rect x="236" y="226" width="148" height="36" rx="18" fill="#0F172A" stroke="#818CF8" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="258" cy="244" r="4" fill="#818CF8"/>
+    <text x="272" y="249" fill="#E2E8F0">7 步执行闭环</text>
+
+    <rect x="400" y="226" width="148" height="36" rx="18" fill="#0F172A" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="422" cy="244" r="4" fill="#A78BFA"/>
+    <text x="436" y="249" fill="#E2E8F0">18 项强制自查</text>
+
+    <rect x="564" y="226" width="166" height="36" rx="18" fill="#0F172A" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.2"/>
+    <circle cx="586" cy="244" r="4" fill="#34D399"/>
+    <text x="600" y="249" fill="#E2E8F0">Python 表层扫描</text>
+  </g>
+</svg>
