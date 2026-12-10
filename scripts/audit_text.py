@@ -132,6 +132,42 @@ def audit_text(text: str) -> str:
     else:
         lines.append("  - 未检出明显的密集连接、分号拼接、落单短句或超长句预警。")
 
+    # 5. 中英文标点混用检测（中文行内出现英文半角双引号或包裹中文的半角括号）
+    lines.append("\n【5. 中英文标点混用检测（规则 16：中文正文严禁混用英文半角引号/括号）】")
+    punct_alerts: List[str] = []
+    for idx, sent in enumerate(sentences, start=1):
+        if not re.search(r"[\u4e00-\u9fff]", sent):
+            continue
+        has_ascii_quote = '"' in sent
+        has_ascii_paren_cn = bool(re.search(r"\([^()]*[\u4e00-\u9fff][^()]*\)", sent))
+        if has_ascii_quote or has_ascii_paren_cn:
+            tags = []
+            if has_ascii_quote:
+                tags.append('英文半角引号"')
+            if has_ascii_paren_cn:
+                tags.append("半角括号包裹中文()")
+            preview = sent if len(sent) <= 48 else sent[:45] + "..."
+            punct_alerts.append(f"  - 句#{idx} [{'、'.join(tags)}]：{preview}")
+    if punct_alerts:
+        lines.extend(punct_alerts[:20])
+        if len(punct_alerts) > 20:
+            lines.append(f"  ... 其余 {len(punct_alerts) - 20} 条标点预警已省略。")
+    else:
+        lines.append("  - 未检出中文行混用英文半角引号或半角括号。")
+
+    # 6. 文献综述“学者姓名+年份”检测（规则 13）
+    lines.append("\n【6. 文献综述“学者姓名+年份”残留检测（规则 13）】")
+    author_year_matches = list(
+        re.finditer(r"[\u4e00-\u9fff]{2,4}(?:等)?[（(](?:19|20)\d{2}[）)]", text)
+    )
+    if author_year_matches:
+        samples = " | ".join(m.group(0) for m in author_year_matches[:10])
+        lines.append(
+            f"  - [命中 {len(author_year_matches)} 处] 疑似“学者姓名+年份”（建议改为议题/结论主语并保留上标引用）：{samples}"
+        )
+    else:
+        lines.append("  - 未检出“学者姓名+年份”表述。")
+
     lines.append("\n" + "=" * 60)
     lines.append("复核提醒：请结合上下文逐项完成《18 项交付前强制自查清单》，勿仅依赖表层扫描。")
     lines.append("=" * 60)
